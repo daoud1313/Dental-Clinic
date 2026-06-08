@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Award-winning dental clinic. Book a free consultation for implants, whitening, Invisalign and more.">
+  <title data-i18n="doc_title">Dental Clinic London — Expert Care for Brighter Smiles</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="nav__logo" href="#home">
+        <img src="dental-site-logo.svg" alt="Dental Clinic logo" width="160" height="46">
+      </a>
+
+      <ul class="nav__links" role="list">
+        <li><a href="#home" data-i18n="nav_home">Home</a></li>
+        <li><a href="#about" data-i18n="nav_about">About</a></li>
+        <li><a href="#procedures" data-i18n="nav_procedures">Procedures</a></li>
+        <li><a href="#reviews" data-i18n="nav_reviews">Reviews</a></li>
+        <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+      </ul>
+
+      <div class="header__actions">
+        <div class="lang-switcher">
+          <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false">
+            <i class="fa-solid fa-globe"></i> <span id="currentLang">EN</span> <i class="fa-solid fa-chevron-down" style="font-size:10px;"></i>
+          </button>
+          <div class="lang-dropdown" id="langDropdown">
+            <button data-lang="en">English</button>
+            <button data-lang="ar">العربية</button>
+            <button data-lang="fr">Français</button>
+          </div>
+        </div>
+
+        <a href="#booking" class="btn btn--primary nav__cta">
+          <i class="fa-regular fa-calendar-check" aria-hidden="true"></i> <span data-i18n="btn_get_appointment">Get Appointment</span>
+        </a>
+
+        <button class="nav__hamburger" id="hamburger" aria-label="Open navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <button class="mobile-nav__close" id="mobileClose" aria-label="Close navigation menu">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <a href="#home" data-i18n="nav_home">Home</a>
+    <a href="#about" data-i18n="nav_about">About</a>
+    <a href="#procedures" data-i18n="nav_procedures">Procedures</a>
+    <a href="#reviews" data-i18n="nav_reviews">Reviews</a>
+    <a href="#contact" data-i18n="nav_contact">Contact</a>
+    <a href="#booking" class="btn btn--primary" style="margin-top:12px;font-size:16px;padding:14px 36px;">
+      <span data-i18n="btn_get_appointment">Get Appointment</span>
+    </a>
+  </nav>
+
+
+  <section class="hero" id="home" aria-label="Hero">
+    <div class="hero__inner">
+
+      <div class="hero__text data-reveal">
+        <span class="hero__eyebrow" data-i18n="hero_eyebrow">Your Oral Health Matters to Us</span>
+        <h1 class="hero__title" id="heroTitle">
+          Get a <em data-i18n="hero_title_em">Brighter Smile</em><br><span data-i18n="hero_title_rest">from London's Best Dentists</span>
+        </h1>
+        <p class="hero__sub" data-i18n="hero_sub">
+          Award-winning care delivered with compassion. From routine check-ups to full smile makeovers — we've got you covered.
+        </p>
+        <div class="hero__actions">
+          <a href="#booking" class="btn btn--primary">
+            <i class="fa-regular fa-calendar-check" aria-hidden="true"></i> <span data-i18n="hero_btn_book">Book Free Consultation</span>
+          </a>
+          <a href="tel:+1800456789" class="btn btn--outline">
+            <i class="fa-solid fa-phone" aria-hidden="true"></i> <span data-i18n="hero_btn_call">Call Us Now</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero__card data-reveal" id="booking">
+        <h3 data-i18n="book_card_title">Book a Free Consultation</h3>
+        <form id="bookingForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname" data-i18n="form_fname">First Name</label>
+              <input type="text" id="fname" name="first_name" placeholder="Jane" required autocomplete="given-name">
+            </div>
+            <div class="form-group">
+              <label for="lname" data-i18n="form_lname">Last Name</label>
+              <input type="text" id="lname" name="last_name" placeholder="Smith" required autocomplete="family-name">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="phone" data-i18n="form_phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="+44 7700 900000" required autocomplete="tel">
+          </div>
+          <div class="form-group">
+            <label for="email" data-i18n="form_email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="jane@example.com" required autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="message"><span data-i18n="form_message">Message</span> <span style="font-weight:400;opacity:.65" data-i18n="form_optional">(optional)</span></label>
+            <textarea id="message" name="message" placeholder="..."></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary" id="submitBtn" data-i18n="form_submit_btn">Book Now</button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+
+  <section class="about" id="about">
+    <div class="about__inner">
+
+      <div class="about__img-wrap data-reveal">
+        <img src="img.png" alt="Dentist treating a patient" loading="lazy">
+        <div class="about__badge" aria-hidden="true">
+          <span class="num">18+</span>
+          <p data-i18n="about_badge_text">Years of<br>Expert Care</p>
+        </div>
+      </div>
+
+      <div class="about__text data-reveal">
+        <div class="section-label left">
+          <span class="section-label__tag" data-i18n="about_tag">About Us</span>
+          <h2 data-i18n="about_title">Committed to Dental Excellence</h2>
+          <div class="divider"></div>
+        </div>
+        <p data-i18n="about_p1">
+          We believe a healthy smile transforms lives. Our award-winning dentists blend cutting-edge technology with a gentle, patient-first approach — so every visit feels comfortable and every result exceeds expectations.
+        </p>
+        <p data-i18n="about_p2">
+          From preventive care and cosmetic procedures to full-mouth rehabilitation, we build personalised treatment plans tailored to your unique goals.
+        </p>
+        <div class="about__features" role="list">
+          <span class="about__feature" role="listitem" data-i18n="feat_1">Advanced digital X-rays</span>
+          <span class="about__feature" role="listitem" data-i18n="feat_2">Pain-free anaesthesia</span>
+          <span class="about__feature" role="listitem" data-i18n="feat_3">Same-day emergency care</span>
+          <span class="about__feature" role="listitem" data-i18n="feat_4">Flexible payment plans</span>
+          <span class="about__feature" role="listitem" data-i18n="feat_5">CQC registered clinic</span>
+          <span class="about__feature" role="listitem" data-i18n="feat_6">5-star patient reviews</span>
+        </div>
+        <a href="#booking" class="btn btn--primary" data-i18n="about_cta">Book an Appointment</a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <div class="cta-band" role="complementary" aria-label="Call to action">
+    <div class="cta-band__inner data-reveal">
+      <div class="cta-band__text">
+        <h2 data-i18n="cta_band_title">Call Us Today for a Free Consultation</h2>
+        <p data-i18n="cta_band_sub">Our friendly team is ready to help you take the first step toward a healthier, more confident smile.</p>
+        <a href="tel:+1800456789" class="btn btn--white animate-pulse" style="margin-top:28px;">
+          <i class="fa-solid fa-phone" aria-hidden="true"></i> +1800 456 789
+        </a>
+      </div>
+
+      <div class="cta-band__stats" aria-label="Clinic statistics">
+        <div class="stat">
+          <span class="num" data-count="18"><span class="count-val">18</span><span class="accent">+</span></span>
+          <p data-i18n="stat_1">Years of Trusted<br>Dental Care</p>
+        </div>
+        <div class="stat">
+          <span class="num" data-count="4.6"><span class="count-val">4.6</span><span class="accent">★</span></span>
+          <p data-i18n="stat_2">Patient Satisfaction<br>Rating</p>
+        </div>
+        <div class="stat">
+          <span class="num" data-count="3200"><span class="count-val count-val1">3200</span><span class="accent">+</span></span>
+          <p data-i18n="stat_3">Happy Patients<br>Treated</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <section class="procedures" id="procedures">
+    <div class="procedures__inner">
+      <div class="section-label data-reveal">
+        <span class="section-label__tag" data-i18n="services_tag">Our Services</span>
+        <h2 data-i18n="services_title">Our Procedures</h2>
+        <div class="divider"></div>
+        <p data-i18n="services_sub">A comprehensive range of treatments to keep your smile healthy, beautiful, and full of confidence.</p>
+      </div>
+
+      <div class="procedures__grid">
+
+        <article class="procedure-card data-reveal">
+          <div class="procedure-card__icon">
+            <i class="fa-solid fa-tooth" style="font-size: 24px; color: var(--teal);"></i>
+          </div>
+          <h4 data-i18n="proc_1_title">Dental Implants</h4>
+          <p data-i18n="proc_1_desc">Permanent, natural-looking replacements for missing teeth that restore full function and confidence.</p>
+        </article>
+
+        <article class="procedure-card data-reveal">
+          <div class="procedure-card__icon">
+            <i class="fa-solid fa-wand-magic-sparkles" style="font-size: 24px; color: var(--teal);"></i>
+          </div>
+          <h4 data-i18n="proc_2_title">Teeth Whitening</h4>
+          <p data-i18n="proc_2_desc">Professional-grade whitening that brightens your smile up to 8 shades in a single comfortable session.</p>
+        </article>
+
+        <article class="procedure-card data-reveal">
+          <div class="procedure-card__icon">
+            <i class="fa-solid fa-teeth-open" style="font-size: 24px; color: var(--teal);"></i>
+          </div>
+          <h4 data-i18n="proc_3_title">Invisalign Braces</h4>
+          <p data-i18n="proc_3_desc">Discreet, removable aligners that straighten teeth without the hassle of traditional metal braces.</p>
+        </article>
+
+        <article class="procedure-card data-reveal">
+          <div class="procedure-card__icon">
+            <i class="fa-solid fa-sparkles" style="font-size: 24px; color: var(--teal);"></i>
+          </div>
+          <h4 data-i18n="proc_4_title">Porcelain Veneers</h4>
+          <p data-i18n="proc_4_desc">Ultra-thin ceramic shells bonded to teeth to perfect their shape, colour, and alignment instantly.</p>
+        </article>
+
+        <article class="procedure-card data-reveal">
+          <div class="procedure-card__icon">
+            <i class="fa-solid fa-kit-medical" style="font-size: 24px; color: var(--teal);"></i>
+          </div>
+          <h4 data-i18n="proc_5_title">Root Canal Therapy</h4>
+          <p data-i18n="proc_5_desc">Gentle treatment to save infected teeth and relieve pain — often completed in a single visit.</p>
+        </article>
+
+        <article class="procedure-card data-reveal">
+          <div class="procedure-card__icon">
+            <i class="fa-solid fa-truck-medical" style="font-size: 24px; color: var(--teal);"></i>
+          </div>
+          <h4 data-i18n="proc_6_title">Emergency Dental Care</h4>
+          <p data-i18n="proc_6_desc">Same-day appointments for urgent issues — because dental pain should never have to wait.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <section class="reviews" id="reviews" aria-label="Patient testimonials">
+    <div class="reviews__inner">
+      <div class="section-label data-reveal">
+        <span class="section-label__tag" data-i18n="reviews_tag">Testimonials</span>
+        <h2 data-i18n="reviews_title">Happy Patient Stories</h2>
+        <div class="divider"></div>
+        <p data-i18n="reviews_sub">Don't just take our word for it — hear from patients whose smiles we've transformed.</p>
+      </div>
+
+      <div class="reviews__grid">
+
+        <article class="review-card review-card--featured data-reveal">
+          <div class="review-card__header">
+            <img class="review-card__avatar" src="team-member01.jpg" alt="Evelyn Jimenez" loading="lazy">
+            <div>
+              <p class="review-card__name">Evelyn Jimenez</p>
+              <p class="review-card__role" data-i18n="rev_1_role">Dental Implants Patient</p>
+              <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+            </div>
+          </div>
+          <p class="review-card__text" data-i18n="rev_1_text">
+            "I was terrified of the procedure, but the team made me feel completely at ease. The result is incredible — my smile looks totally natural and I can eat anything again. Best decision I ever made. I can't recommend this clinic enough."
+          </p>
+        </article>
+
+        <article class="review-card data-reveal">
+          <div class="review-card__header">
+            <img class="review-card__avatar" src="team-member02.jpg" alt="Debra Peters" loading="lazy">
+            <div>
+              <p class="review-card__name">Debra Peters</p>
+              <p class="review-card__role" data-i18n="rev_2_role">Teeth Whitening Patient</p>
+              <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+            </div>
+          </div>
+          <p class="review-card__text" data-i18n="rev_2_text">
+            "Came in for whitening and left with a smile I'm genuinely proud of. The staff were warm, professional, and made the whole experience enjoyable. I've already booked my next appointment!"
+          </p>
+        </article>
+
+        <article class="review-card data-reveal">
+          <div class="review-card__header">
+            <img class="review-card__avatar" src="team-member03.jpg" alt="Mark Martinez" loading="lazy">
+            <div>
+              <p class="review-card__name">Mark Martinez</p>
+              <p class="review-card__role" data-i18n="rev_3_role">Invisalign Patient</p>
+              <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+            </div>
+          </div>
+          <p class="review-card__text" data-i18n="rev_3_text">
+            "After years of hiding my smile, Invisalign changed everything. Clear advice, zero pressure, brilliant results. My confidence is completely transformed — I wish I'd done it sooner."
+          </p>
+        </article>
+
+      </div>
+
+      <div class="reviews__bottom data-reveal">
+        <p data-i18n="reviews_read_more">Read more reviews on</p>
+        <div class="reviews__social-btns">
+          <a href="#" aria-label="Read our Google Reviews">
+            <i class="fa-brands fa-google" aria-hidden="true"></i> Google Reviews
+          </a>
+          <a href="#" aria-label="Read our Trustpilot reviews">
+            <i class="fa-solid fa-star" aria-hidden="true"></i> Trustpilot
+          </a>
+          <a href="#" aria-label="Read our Facebook reviews">
+            <i class="fa-brands fa-facebook-f" aria-hidden="true"></i> Facebook
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="location" id="contact">
+    <div class="location__inner">
+      <div class="section-label data-reveal">
+        <span class="section-label__tag" data-i18n="find_us_tag">Find Us</span>
+        <h2 data-i18n="find_us_title">Get a Dazzling Smile at the Best Price</h2>
+        <div class="divider"></div>
+        <p data-i18n="find_us_sub">Conveniently located in Camberwell, London. Free parking available. Fully wheelchair accessible.</p>
+        <a href="#booking" class="btn btn--primary" style="margin-top:20px;">
+          <i class="fa-regular fa-calendar-check" aria-hidden="true"></i> <span data-i18n="btn_get_appointment">Get an Appointment</span>
+        </a>
+      </div>
+
+      <div class="location__map data-reveal">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3262.135999119161!2d-2.928752824749505!3d35.15322885879879!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd77a7195f4943d7%3A0x88aff37d88cf9dad!2sCentre%20Dentaire%20Dr.%20Oussama%20Kallouchi!5e0!3m2!1sfr!2sma!4v1780910807046!5m2!1sfr!2sma"
+          title="Dental Clinic location on Google Maps"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__grid">
+
+        <div class="data-reveal">
+          <img class="footer__logo" src="dental-site-logo.png" alt="Dental Clinic" loading="lazy">
+          <p class="footer__about" data-i18n="footer_about">
+            London's trusted dental clinic delivering exceptional care for over 18 years. Your smile is our mission.
+          </p>
+          <div class="footer__social" aria-label="Social media links">
+            <a href="#" aria-label="Follow us on Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Follow us on Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Follow us on X (Twitter)"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Find us on Google"><i class="fa-brands fa-google" aria-hidden="true"></i></a>
+          </div>
+        </div>
+
+        <div class="footer__col data-reveal">
+          <h5 data-i18n="footer_col1_title">Quick Links</h5>
+          <ul role="list">
+            <li><a href="#home" data-i18n="nav_home">Home</a></li>
+            <li><a href="#about" data-i18n="nav_about">About Us</a></li>
+            <li><a href="#procedures" data-i18n="nav_procedures">Procedures</a></li>
+            <li><a href="#reviews" data-i18n="nav_reviews">Patient Reviews</a></li>
+            <li><a href="#booking" data-i18n="footer_book">Book Appointment</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col data-reveal">
+          <h5 data-i18n="footer_col2_title">Services</h5>
+          <ul role="list">
+            <li><a href="#procedures" data-i18n="proc_1_title">Dental Implants</a></li>
+            <li><a href="#procedures" data-i18n="proc_2_title">Teeth Whitening</a></li>
+            <li><a href="#procedures" data-i18n="proc_3_title">Invisalign</a></li>
+            <li><a href="#procedures" data-i18n="proc_4_title">Porcelain Veneers</a></li>
+            <li><a href="#procedures" data-i18n="proc_6_title">Emergency Care</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col data-reveal">
+          <h5 data-i18n="footer_col3_title">Contact</h5>
+          <address class="footer__contact" style="font-style:normal;">
+            <span class="footer__contact-item">
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+              <span data-i18n="footer_address">117 Crown Street, Camberwell, London, UK</span>
+            </span>
+            <a class="footer__contact-item" href="tel:+1800456789" style="color:inherit;">
+              <i class="fa-solid fa-phone" aria-hidden="true"></i>
+              +1800 456 789
+            </a>
+            <a class="footer__contact-item" href="mailto:hello@dentalclinic.co.uk" style="color:inherit;">
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+              hello@dentalclinic.co.uk
+            </a>
+            <span class="footer__contact-item">
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
+              <span data-i18n="footer_hours">Mon–Fri: 09:00–19:00<br>Sat–Sun: 10:00–14:00</span>
+            </span>
+          </address>
+        </div>
+
+      </div>
+
+      <div class="footer__bottom data-reveal">
+        <p>© 2026 Dental Clinic. <span data-i18n="footer_rights">All rights reserved.</span></p>
+        <p data-i18n="footer_designed">Designed with care for your smile.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
